@@ -1,29 +1,4 @@
-import { decode } from 'he';
 import showdown from 'showdown';
-
-/**
- * Retrieve string without HTML tags.
- * @param {string} html Input string.
- * @returns {string} Output string.
- */
-export const stripHTML = (html) => {
-  const div = document.createElement('div');
-  div.innerHTML = html;
-  return div.textContent || div.innerText || '';
-};
-
-/**
- * HTML decode and strip HTML.
- * @param {string|object} html html.
- * @returns {string} html value.
- */
-export const purifyHTML = (html) => {
-  if (typeof html !== 'string') {
-    return '';
-  }
-
-  return stripHTML(decode(html));
-};
 
 /**
  * Convert markdown to html.
@@ -44,4 +19,28 @@ export const markdownToHTML = (markdown, options = {}) => {
   }
 
   return html;
+};
+
+/**
+ * Decode HTML entities and strip HTML tags until none are left, so the result is safe as text and as HTML.
+ * @param {string} input Text, may contain HTML and HTML entities.
+ * @returns {string} Plain text.
+ */
+export const toPlainText = (input) => {
+  if (typeof input !== 'string') {
+    return '';
+  }
+
+  // Template content is inert, so no scripts or event handlers will run while parsing
+  const template = document.createElement('template');
+
+  let text = input;
+  let previousText;
+  do {
+    previousText = text;
+    template.innerHTML = previousText;
+    text = template.content.textContent;
+  } while (text !== previousText);
+
+  return text;
 };

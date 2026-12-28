@@ -1,4 +1,4 @@
-import { purifyHTML } from '@services/util-text.js';
+import { toPlainText } from '@services/util-text.js';
 
 export default class Dictionary {
 
@@ -52,7 +52,7 @@ export default class Dictionary {
       }
     }
     else if (typeof translation === 'string') {
-      translation = purifyHTML(translation);
+      translation = toPlainText(translation);
     }
     else {
       // Invalid translation
